@@ -9,7 +9,6 @@ import Testimonials from './components/Testimonials'
 import Timeline from './components/Timeline'
 import Thoughts from './components/Thoughts'
 import Contact from './components/Contact'
-import Newsletter from './components/Newsletter'
 import CompanyModal from './components/CompanyModal'
 import Footer from './components/Footer'
 import { companies } from './data/portfolio'
@@ -100,12 +99,6 @@ function App() {
 
             {/* Contact Section */}
             <Contact isDark={isDark} />
-
-            {/* Divider */}
-            <Divider text="Newsletter" isDark={isDark} />
-
-            {/* Newsletter Section */}
-            <Newsletter isDark={isDark} />
           </div>
         </div>
 
