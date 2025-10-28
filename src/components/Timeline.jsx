@@ -3,6 +3,7 @@ import { timeline } from '../data/portfolio'
 
 export default function Timeline({ isDark }) {
   const [expandedItems, setExpandedItems] = useState([])
+  const [showAll, setShowAll] = useState(false)
 
   const toggleItem = (index) => {
     if (expandedItems.includes(index)) {
@@ -11,6 +12,8 @@ export default function Timeline({ isDark }) {
       setExpandedItems([...expandedItems, index])
     }
   }
+
+  const displayedTimeline = showAll ? timeline : timeline.slice(0, 3)
   const getIcon = (iconType) => {
     switch(iconType) {
       case 'graduation':
@@ -150,7 +153,7 @@ export default function Timeline({ isDark }) {
 
         {/* Timeline Items */}
         <div className="space-y-6 md:space-y-8">
-          {timeline.map((item, index) => (
+          {displayedTimeline.map((item, index) => (
             <div key={index} className="relative flex gap-3 md:gap-6 group">
               {/* Timeline Dot */}
               <div className="relative z-10 flex-shrink-0">
@@ -331,6 +334,25 @@ export default function Timeline({ isDark }) {
             </div>
           ))}
         </div>
+
+        {/* Show More Button */}
+        {timeline.length > 3 && (
+          <div className="flex justify-center mt-8">
+            <button
+              onClick={() => setShowAll(!showAll)}
+              className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all hover:scale-105 ${
+                isDark
+                  ? 'bg-slate-800/50 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/50'
+                  : 'bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-slate-200 shadow-lg'
+              }`}
+            >
+              {showAll ? 'Show less' : 'Show more'}
+              <svg className={`w-4 h-4 transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )
