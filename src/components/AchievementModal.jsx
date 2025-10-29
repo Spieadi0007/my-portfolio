@@ -1,4 +1,16 @@
+import { useEffect } from 'react'
+
 export default function AchievementModal({ achievement, onClose, isDark }) {
+  // Lock body scroll when modal is open
+  useEffect(() => {
+    if (achievement) {
+      document.body.style.overflow = 'hidden'
+      return () => {
+        document.body.style.overflow = 'unset'
+      }
+    }
+  }, [achievement])
+
   if (!achievement) return null
 
   return (
