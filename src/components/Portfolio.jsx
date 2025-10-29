@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { achievements } from '../data/portfolio'
-import AchievementModal from './AchievementModal'
 
-export default function Portfolio({ isDark }) {
-  const [selectedAchievement, setSelectedAchievement] = useState(null)
+export default function Portfolio({ isDark, onAchievementClick }) {
   const [showAll, setShowAll] = useState(false)
 
   // Show first 4 items on desktop (first row), first 2 on mobile
@@ -27,7 +25,7 @@ export default function Portfolio({ isDark }) {
           {displayedAchievements.map((achievement) => (
             <button
               key={achievement.id}
-              onClick={() => setSelectedAchievement(achievement)}
+              onClick={() => onAchievementClick(achievement)}
               className={`group rounded-2xl p-4 border transition-all duration-300 hover:scale-[1.05] hover:shadow-lg text-left ${
                 isDark
                   ? 'bg-slate-800/50 border-slate-700/50 hover:border-purple-500/50'
@@ -90,13 +88,6 @@ export default function Portfolio({ isDark }) {
           </div>
         )}
       </div>
-
-      {/* Achievement Modal - Outside container for full screen */}
-      <AchievementModal
-        achievement={selectedAchievement}
-        onClose={() => setSelectedAchievement(null)}
-        isDark={isDark}
-      />
     </>
   )
 }

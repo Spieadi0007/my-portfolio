@@ -11,12 +11,14 @@ import Portfolio from './components/Portfolio'
 import Thoughts from './components/Thoughts'
 import Contact from './components/Contact'
 import CompanyModal from './components/CompanyModal'
+import AchievementModal from './components/AchievementModal'
 import Footer from './components/Footer'
 import { companies } from './data/portfolio'
 
 function App() {
   const [isDark, setIsDark] = useState(false)
   const [selectedCompany, setSelectedCompany] = useState(null)
+  const [selectedAchievement, setSelectedAchievement] = useState(null)
 
   return (
     <div className={`min-h-screen transition-colors duration-500 ${
@@ -81,7 +83,7 @@ function App() {
             <Divider text="Portfolio" isDark={isDark} />
 
             {/* Portfolio Section */}
-            <Portfolio isDark={isDark} />
+            <Portfolio isDark={isDark} onAchievementClick={setSelectedAchievement} />
 
             {/* Divider */}
             <Divider text="Thoughts" isDark={isDark} />
@@ -116,6 +118,13 @@ function App() {
         <CompanyModal
           company={selectedCompany}
           onClose={() => setSelectedCompany(null)}
+          isDark={isDark}
+        />
+
+        {/* Achievement Modal */}
+        <AchievementModal
+          achievement={selectedAchievement}
+          onClose={() => setSelectedAchievement(null)}
           isDark={isDark}
         />
       </div>
