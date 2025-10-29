@@ -2,9 +2,9 @@ export const companies = [
   {
     name: 'Bloq.it',
     type: 'Scale-up',
-    industry: 'SaaS / Collaboration',
-    description: 'B2B SaaS platform helping teams collaborate better with AI-powered workflows.',
-    role: 'Led product development for AI automation features, growing MAU by 150% and reducing churn by 30%.',
+    industry: 'Smart Lockers / SaaS',
+    description: 'Smart-locker platform for retailers and logistics—hardware + software to deploy and run locker networks.',
+    role: 'Product Manager — turning operational challenges into simple, scalable tools that improved efficiency and reduced churn by 30%.',
     period: '2021-2023',
     website: 'https://bloq.it',
     linkedin: 'https://linkedin.com/company/bloqit'
@@ -12,9 +12,9 @@ export const companies = [
   {
     name: 'Greenny',
     type: 'Startup',
-    industry: 'Fintech',
-    description: 'Early-stage fintech startup building payment solutions for emerging markets.',
-    role: 'Owned end-to-end product strategy from MVP to product-market fit, securing Series A funding.',
+    industry: 'Sustainability / SaaS',
+    description: 'Greentech startup that turns everyday eco-actions into a game to drive real behavior change at work.',
+    role: 'Co-founder & Product — led strategy, design, and go-to-market to drive sustainable behavior through digital experiences.',
     period: '2019-2021',
     website: 'https://greenny.com',
     linkedin: 'https://linkedin.com/company/greenny'
@@ -23,70 +23,78 @@ export const companies = [
     name: 'Didomi',
     type: 'Enterprise',
     industry: 'Privacy & Consent',
-    description: 'Fortune 500 company in retail tech with 10M+ daily active users.',
-    role: 'Shipped personalization engine using ML that increased conversion rates by 40%.',
+    description: 'Consent and preference management platform helping brands collect and sync user choices compliantly.',
+    role: 'Product Operations — helped connect business, customer, and product data for better decision-making and faster sales cycles.',
     period: '2018-2019',
     website: 'https://didomi.io',
     linkedin: 'https://linkedin.com/company/didomi'
   },
   {
-    name: 'Amazon',
+    name: 'Amazon Alexa',
     type: 'Enterprise',
-    industry: 'E-commerce / Retail',
-    description: 'Fortune 500 company in retail tech with 10M+ daily active users.',
-    role: 'Shipped personalization engine using ML that increased conversion rates by 40%.',
+    industry: 'Voice AI',
+    description: 'Global tech company; Alexa is the voice-AI platform powering hands-free experiences.',
+    role: 'Alexa Developer Evangelist — blended engineering and community to scale voice innovation and developer success.',
     period: '2018-2019',
     website: 'https://amazon.com',
     linkedin: 'https://linkedin.com/company/amazon'
   },
   {
     name: 'Revfin',
-    type: 'Scaleup',
+    type: 'Scale-up',
     industry: 'Fintech / Lending',
-    description: 'Fortune 500 company in retail tech with 10M+ daily active users.',
-    role: 'Shipped personalization engine using ML that increased conversion rates by 40%.',
+    description: 'Digital lending platform focused on EV financing and inclusive credit with alternative data.',
+    role: 'Full Stack Engineer — built data-driven lending solutions and microservices powering inclusive finance.',
     period: '2018-2019',
     website: 'https://revfin.in',
     linkedin: 'https://linkedin.com/company/revfin'
   }
-]
+];
+
+
 
 export const thoughts = [
   {
     id: 1,
     title: "AI won't replace PMs, but PMs who use AI will replace those who don't",
     content: "Just like calculators didn't replace mathematicians, AI won't replace PMs. But imagine showing up to a math competition with an abacus while everyone else has a calculator. That's what not using AI feels like in 2025.",
-    date: "2025-01-15"
+    date: "2025-01-15",
+    category: "product"
   },
   {
     id: 2,
     title: "Your feature request is not a strategy",
     content: "Customer asks for a red button. You build a red button. Customer still unhappy. Why? They actually needed a faster way to cancel orders. The button color was never the problem. Listen to the pain, not the prescription.",
-    date: "2025-01-10"
+    date: "2025-01-10",
+    category: "product"
   },
   {
     id: 3,
     title: "Ship fast, but not half-baked",
     content: "There's a difference between an MVP and a half-baked disaster. An MVP solves ONE problem really well. A disaster solves ten problems poorly. Choose wisely.",
-    date: "2025-01-05"
+    date: "2025-01-05",
+    category: "engineering"
   },
   {
     id: 4,
     title: "The best metric is the one you actually check",
     content: "We spent 3 weeks building a perfect analytics dashboard. Nobody looks at it. Meanwhile, the CEO checks revenue in a Google Sheet every morning. Sometimes simple wins.",
-    date: "2024-12-28"
+    date: "2024-12-28",
+    category: "growth"
   },
   {
     id: 5,
     title: "User feedback is gold, but not all gold is equal",
     content: "One paying customer's feedback > Ten free trial users' opinions > Hundred Twitter hot takes from people who've never used your product. Know the difference.",
-    date: "2024-12-20"
+    date: "2024-12-20",
+    category: "ux"
   },
   {
     id: 6,
     title: "Technical debt is like credit card debt",
     content: "A little bit is fine, even strategic. But let it pile up and suddenly you're paying interest on interest. Except instead of money, it's your team's sanity and velocity.",
-    date: "2024-12-15"
+    date: "2024-12-15",
+    category: "engineering"
   }
 ]
 
@@ -189,7 +197,7 @@ export const timeline = [
     type: 'work',
     title: 'Alternance - Amazon Alexa',
     company: 'Amazon',
-    industry: 'Technology',
+    industry: 'Voice AI',
     website: 'https://developer.amazon.com/alexa',
     linkedin: 'https://linkedin.com/company/amazon',
     description: [

@@ -29,15 +29,15 @@ export default function Hero({ isDark, companies, onCompanyClick }) {
           <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.15] tracking-tight transition-colors ${
             isDark ? 'text-slate-300' : 'text-slate-700'
           }`}>
-            I ship <span className={`transition-colors ${
+            I turn <span className={`transition-colors ${
               isDark ? 'text-purple-400' : 'text-purple-600'
-            }`}>products</span> that solve real problems
+            }`}>user problems</span> into simple, useful solutions.
           </h2>
 
           <p className={`text-lg leading-relaxed max-w-md pt-2 transition-colors ${
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}>
-            Product manager with 7 years building useful and impactful products for startups and established brands.
+            Product manager with 7+ years in product and an engineering start I focus on listening to people and build around what matters.
           </p>
         </div>
 

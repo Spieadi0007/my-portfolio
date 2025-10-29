@@ -4,7 +4,7 @@ export default function Approach({ isDark }) {
       number: "01",
       title: "Human-First Discovery",
       subtitle: "Start with empathy",
-      description: "I spend time with users, customers, and teams to uncover the real problems — not just surface symptoms. Every product starts with listening, understanding context, and building trust.",
+      description: "I sit with users, listen to their stories, and learn what really gets in their way. No assumptions, no shortcuts. Every great product begins by understanding context, emotions, and motivations. Listening builds trust. trust reveals real problems.",
       icon: "chat",
       colors: isDark
         ? { bg: 'from-purple-500/10 to-purple-600/5', border: 'border-purple-500/20', text: 'text-purple-300', number: 'text-purple-400', shadow: 'hover:shadow-purple-500/20' }
@@ -14,7 +14,7 @@ export default function Approach({ isDark }) {
       number: "02",
       title: "AI-Driven Execution",
       subtitle: "Ship with intelligence",
-      description: "I leverage data, automation, and AI to build smarter products faster — from predictive analytics to intelligent workflows that scale with your business.",
+      description: "then I turn those insights into simple things we can ship. We define the “why,” use data (and AI where it helps), cut the noise, and move from idea → MVP → iteration.",
       icon: "lightning",
       colors: isDark
         ? { bg: 'from-blue-500/10 to-blue-600/5', border: 'border-blue-500/20', text: 'text-blue-300', number: 'text-blue-400', shadow: 'hover:shadow-blue-500/20' }
@@ -24,7 +24,7 @@ export default function Approach({ isDark }) {
       number: "03",
       title: "Measure & Iterate",
       subtitle: "Know what works",
-      description: "I always measure what's working and what's not. Continuous measurement and iteration ensures we're building the right thing and adapting quickly when we're not.",
+      description: "I always measure what's working and what's not. Adoption, engagement, retention, then keep what works and fix what does not. Small loops, fast learning, better product every time.",
       icon: "chart",
       colors: isDark
         ? { bg: 'from-green-500/10 to-green-600/5', border: 'border-green-500/20', text: 'text-green-300', number: 'text-green-400', shadow: 'hover:shadow-green-500/20' }
@@ -117,9 +117,9 @@ export default function Approach({ isDark }) {
             <p className={`text-sm leading-relaxed transition-colors ${
               isDark ? 'text-slate-400' : 'text-slate-600'
             }`}>
-              From engineer to PM across startups and scale-ups — I cover all of this with <span className={`font-semibold transition-colors ${
+              From first sketch to live release, I stay close to the work and the <span className={`font-semibold transition-colors ${
                 isDark ? 'text-slate-300' : 'text-slate-800'
-              }`}>technical depth and strategic vision</span> to lead products from 0 to 1 and beyond.
+              }`}>people—aligning goals, unblocking teams</span> and shipping what matters.
             </p>
           </div>
         </div>

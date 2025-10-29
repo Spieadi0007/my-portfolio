@@ -88,14 +88,35 @@ export default function ThoughtsPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 animate-fade-in-delay-1">
             {thoughts.map((thought, index) => {
               const colorScheme = isDark ? darkColors[index % darkColors.length] : colors[index % colors.length]
+              // Create a Lego-style layout with varying sizes
+              const cardSizes = [
+                'lg:col-span-2', // Large horizontal
+                'lg:col-span-1', // Small
+                'lg:col-span-1', // Small
+                'lg:col-span-1', // Small
+                'lg:col-span-2', // Large horizontal
+                'lg:col-span-1', // Small
+              ]
+              const size = cardSizes[index % cardSizes.length]
               return (
                 <div
                   key={thought.id}
-                  className={`group rounded-2xl p-6 border transition-all duration-300 hover:scale-[1.05] hover:shadow-xl cursor-default bg-gradient-to-br ${colorScheme.bg} ${colorScheme.border} ${colorScheme.hoverBg} ${colorScheme.shadow}`}
+                  className={`group rounded-2xl p-6 border transition-all duration-300 hover:scale-[1.02] hover:shadow-xl cursor-default bg-gradient-to-br ${colorScheme.bg} ${colorScheme.border} ${colorScheme.hoverBg} ${colorScheme.shadow} ${size}`}
                 >
-                  {/* Date */}
-                  <div className={`text-xs font-medium mb-4 ${colorScheme.date}`}>
-                    {formatDate(thought.date)}
+                  {/* Date and Category */}
+                  <div className="flex items-center justify-between mb-4">
+                    <div className={`text-xs font-medium ${colorScheme.date}`}>
+                      {formatDate(thought.date)}
+                    </div>
+                    {thought.category && (
+                      <span className={`inline-flex items-center text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide border ${
+                        isDark
+                          ? 'bg-white/10 text-white/90 border-white/20'
+                          : 'bg-white/80 text-slate-700 border-slate-300/50 shadow-sm'
+                      }`}>
+                        {thought.category}
+                      </span>
+                    )}
                   </div>
 
                   {/* Title - main thought */}

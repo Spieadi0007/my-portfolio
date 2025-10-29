@@ -46,9 +46,20 @@ export default function Thoughts({ isDark }) {
               key={thought.id}
               className={`group rounded-2xl p-5 border transition-all duration-300 hover:scale-[1.02] hover:shadow-xl cursor-default bg-gradient-to-br ${colorScheme.bg} ${colorScheme.border} ${colorScheme.hoverBg} ${colorScheme.shadow} ${size}`}
             >
-              {/* Date */}
-              <div className={`text-xs font-medium mb-3 ${colorScheme.date}`}>
-                {formatDate(thought.date)}
+              {/* Date and Category */}
+              <div className="flex items-center justify-between mb-3">
+                <div className={`text-xs font-medium ${colorScheme.date}`}>
+                  {formatDate(thought.date)}
+                </div>
+                {thought.category && (
+                  <span className={`inline-flex items-center text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide border ${
+                    isDark
+                      ? 'bg-white/10 text-white/90 border-white/20'
+                      : 'bg-white/80 text-slate-700 border-slate-300/50 shadow-sm'
+                  }`}>
+                    {thought.category}
+                  </span>
+                )}
               </div>
 
               {/* Title - main thought */}

@@ -26,7 +26,7 @@ export default function Introduction({ isDark }) {
               }`}>
                 I believe great products start with <span className={`transition-colors ${
                   isDark ? 'text-purple-400' : 'text-purple-600'
-                }`}>deep empathy</span> — understanding your pain points, frustrations, and what keeps you up at night.
+                }`}>deep empathy</span> — understanding what frustrates people and what they’re trying to achieve.
               </p>
             </div>
           </div>
@@ -47,18 +47,17 @@ export default function Introduction({ isDark }) {
             <p className={`text-lg leading-relaxed transition-colors ${
               isDark ? 'text-slate-300' : 'text-slate-700'
             }`}>
-              But listening is just the beginning. I combine <span className={`font-semibold transition-colors ${
+              But listening is just the beginning. Then use <span className={`font-semibold transition-colors ${
                 isDark ? 'text-white' : 'text-slate-900'
-              }`}>human-centered thinking</span> with <span className={`font-semibold transition-colors ${
+              }`}>human first understanding</span> with <span className={`font-semibold transition-colors ${
                 isDark ? 'text-white' : 'text-slate-900'
-              }`}>AI-driven innovation</span> to turn insights into impact.
+              }`}>AI first execution</span> to ship simple solutions users keep coming back to, tracked with clean instrumentation and accountable KPIs.
             </p>
 
             <p className={`text-lg leading-relaxed transition-colors ${
               isDark ? 'text-slate-400' : 'text-slate-600'
             }`}>
-              From engineer to PM across startups and scale-ups, I've built the technical depth and strategic vision to lead products end-to-end.
-            </p>
+             I started as an engineer and became a PM. I care how things work and why they matter. That mix lets me lead products end-to-end.            </p>
           </div>
 
           {/* Key stats/highlights */}
