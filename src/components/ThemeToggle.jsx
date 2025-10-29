@@ -1,19 +1,19 @@
 export default function ThemeToggle({ isDark, setIsDark }) {
   return (
-    <div className="fixed top-6 right-6 z-50">
+    <div className="fixed top-4 right-4 md:top-6 md:right-6 z-50">
       <button
         onClick={() => setIsDark(!isDark)}
-        className={`group relative p-4 rounded-full transition-all duration-300 ${
+        className={`group relative p-2.5 md:p-4 rounded-full transition-all duration-300 ${
           isDark
             ? 'bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/50'
             : 'bg-white/50 hover:bg-white/80 border border-slate-200/50 shadow-lg'
         } backdrop-blur-sm hover:scale-110`}
         aria-label="Toggle theme"
       >
-        <div className="relative w-6 h-6">
+        <div className="relative w-5 h-5 md:w-6 md:h-6">
           {/* Sun icon */}
           <svg
-            className={`absolute inset-0 w-6 h-6 transition-all duration-300 ${
+            className={`absolute inset-0 w-5 h-5 md:w-6 md:h-6 transition-all duration-300 ${
               isDark
                 ? 'opacity-0 rotate-90 scale-0'
                 : 'opacity-100 rotate-0 scale-100 text-amber-500'
@@ -29,7 +29,7 @@ export default function ThemeToggle({ isDark, setIsDark }) {
 
           {/* Moon icon */}
           <svg
-            className={`absolute inset-0 w-6 h-6 transition-all duration-300 ${
+            className={`absolute inset-0 w-5 h-5 md:w-6 md:h-6 transition-all duration-300 ${
               isDark
                 ? 'opacity-100 rotate-0 scale-100 text-purple-400'
                 : 'opacity-0 -rotate-90 scale-0'

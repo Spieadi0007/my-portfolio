@@ -125,7 +125,6 @@ export const achievements = [
     description: 'Covered by regional publications for achievements.',
     detailedDescription: 'Featured by YesPunjab for national-level recognition as India’s top Alexa Student Influencer.',
     image: 'https://resume-site-spieadi.s3.eu-west-1.amazonaws.com/files/Portfolio/regional-news-coverage',
-    link: 'https://yespunjab.com/amazon-alexa-declare-lpu-student-aditya-channe-as-indias-top-student-influencer-of-2019/',
     details: [
       'Coverage in regional media',
       'Recognized for innovation and leadership',
@@ -138,7 +137,7 @@ export const achievements = [
     description: 'Designed and launched an Alexa course online.',
     detailedDescription: 'Created an educational course to help learners build Alexa skills and understand voice tech fundamentals.',
     image: 'https://resume-site-spieadi.s3.eu-west-1.amazonaws.com/files/Portfolio/course-image.jpg',
-    link: 'https://labdox.com/course-details/online-course-on-amazon-alexa-skills',
+    link: 'https://www.labdox.in/',
     details: [
       'Educational content creation',
       'Partnered with Labdox platform',
@@ -203,47 +202,113 @@ export const achievements = [
 export const thoughts = [
   {
     id: 1,
-    title: "AI won't replace PMs, but PMs who use AI will replace those who don't",
-    content: "Just like calculators didn't replace mathematicians, AI won't replace PMs. But imagine showing up to a math competition with an abacus while everyone else has a calculator. That's what not using AI feels like in 2025.",
-    date: "2025-01-15",
-    category: "product"
+    title: "Most problems are people problems",
+    content: "It’s rarely the process or the tool. It’s misalignment, fear, or silence. Fix the humans, and the roadmap fixes itself.",
+    date: "2025-10-29",
+    category: "culture"
   },
   {
-    id: 2,
-    title: "Your feature request is not a strategy",
-    content: "Customer asks for a red button. You build a red button. Customer still unhappy. Why? They actually needed a faster way to cancel orders. The button color was never the problem. Listen to the pain, not the prescription.",
-    date: "2025-01-10",
-    category: "product"
+    id: 15,
+    title: "The best feature is empathy",
+    content: "Everything else can be copied. Empathy is the only thing your competitors can’t clone.",
+    date: "2025-10-27",
+    category: "reflection"
   },
   {
-    id: 3,
-    title: "Ship fast, but not half-baked",
-    content: "There's a difference between an MVP and a half-baked disaster. An MVP solves ONE problem really well. A disaster solves ten problems poorly. Choose wisely.",
-    date: "2025-01-05",
-    category: "engineering"
-  },
-  {
-    id: 4,
-    title: "The best metric is the one you actually check",
-    content: "We spent 3 weeks building a perfect analytics dashboard. Nobody looks at it. Meanwhile, the CEO checks revenue in a Google Sheet every morning. Sometimes simple wins.",
-    date: "2024-12-28",
+    id: 14,
+    title: "Growth doesn’t mean more, it means better",
+    content: "Scaling chaos doesn’t make it success. Growth that feels peaceful is the real win.",
+    date: "2025-10-05",
     category: "growth"
   },
   {
-    id: 5,
-    title: "User feedback is gold, but not all gold is equal",
-    content: "One paying customer's feedback > Ten free trial users' opinions > Hundred Twitter hot takes from people who've never used your product. Know the difference.",
-    date: "2024-12-20",
+    id: 13,
+    title: "Progress sounds boring up close",
+    content: "It’s pull requests, documentation, and unexciting meetings that keep everything from breaking. Boring is underrated.",
+    date: "2025-09-21",
+    category: "engineering"
+  },
+  {
+    id: 12,
+    title: "AI won’t fix indecision",
+    content: "You can have all the tools in the world, but they won’t help if you don’t know what you believe in.",
+    date: "2025-09-09",
+    category: "ai"
+  },
+  {
+    id: 11,
+    title: "Perfection is just fear in disguise",
+    content: "We call it polishing, refining, iterating — but sometimes we’re just scared to ship.",
+    date: "2025-08-28",
+    category: "mindset"
+  },
+  {
+    id: 10,
+    title: "The loudest idea isn’t always the best one",
+    content: "Some of the smartest insights come from quiet people who were too respectful to interrupt.",
+    date: "2025-08-15",
+    category: "culture"
+  },
+  {
+    id: 9,
+    title: "Not every problem needs a feature",
+    content: "Sometimes the fix is a message, a clearer label, or just listening. Simplicity ages better than code.",
+    date: "2025-08-03",
+    category: "product"
+  },
+  {
+    id: 8,
+    title: "Users never read release notes, they feel them",
+    content: "They notice the smoother scroll, the cleaner layout, the crash that’s finally gone. The real updates are emotional.",
+    date: "2025-07-23",
     category: "ux"
   },
   {
+    id: 7,
+    title: "Speed without clarity is chaos with branding",
+    content: "Rushing looks productive until you realize you’ve been sprinting in the wrong direction.",
+    date: "2025-07-12",
+    category: "product"
+  },
+  {
     id: 6,
-    title: "Technical debt is like credit card debt",
-    content: "A little bit is fine, even strategic. But let it pile up and suddenly you're paying interest on interest. Except instead of money, it's your team's sanity and velocity.",
-    date: "2024-12-15",
-    category: "engineering"
+    title: "Good design is invisible",
+    content: "The best products don’t scream innovation. They quietly work, so people can get on with their day.",
+    date: "2025-06-30",
+    category: "ux"
+  },
+  {
+    id: 5,
+    title: "Urgency is not a personality trait",
+    content: "If everything is ‘ASAP,’ nothing really is. Calm is a competitive advantage.",
+    date: "2025-06-18",
+    category: "management"
+  },
+  {
+    id: 4,
+    title: "Data tells you the what, humans tell you the why",
+    content: "A dashboard might show the cliff. Only a conversation tells you who pushed them there.",
+    date: "2025-06-07",
+    category: "growth"
+  },
+  {
+    id: 3,
+    title: "The best strategy is sometimes a pause",
+    content: "Not every week needs a launch. Sometimes you win more by breathing, observing, and quietly fixing what’s already there.",
+    date: "2025-05-28",
+    category: "strategy"
+  },
+  {
+    id: 2,
+    title: "Complexity hides behind confidence",
+    content: "If someone explains a product and you still don’t get it, it’s not your fault. Simplicity takes more courage than jargon.",
+    date: "2025-05-16",
+    category: "product"
   }
-]
+];
+
+
+
 
 export const timeline = [
   {
