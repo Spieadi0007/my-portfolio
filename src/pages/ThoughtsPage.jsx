@@ -7,11 +7,38 @@ import { thoughts } from '../data/portfolio'
 
 export default function ThoughtsPage() {
   const [isDark, setIsDark] = useState(false)
+  const [selectedCategory, setSelectedCategory] = useState('all')
+  const [searchQuery, setSearchQuery] = useState('')
 
-  const formatDate = (dateString) => {
+  // Get relative time like "3 days ago"
+  const getRelativeTime = (dateString) => {
     const date = new Date(dateString)
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    const now = new Date()
+    const diffInMs = now - date
+    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24))
+
+    if (diffInDays === 0) return 'today'
+    if (diffInDays === 1) return 'yesterday'
+    if (diffInDays < 7) return `${diffInDays} days ago`
+    if (diffInDays < 30) return `${Math.floor(diffInDays / 7)} weeks ago`
+    if (diffInDays < 365) return `${Math.floor(diffInDays / 30)} months ago`
+    return `${Math.floor(diffInDays / 365)} years ago`
   }
+
+  // Get unique categories
+  const categories = ['all', ...new Set(thoughts.map(t => t.category).filter(Boolean))]
+
+  // Filter thoughts by category and search
+  const filteredThoughts = thoughts.filter(thought => {
+    const matchesCategory = selectedCategory === 'all' || thought.category === selectedCategory
+    const matchesSearch = searchQuery === '' ||
+      thought.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      thought.content?.toLowerCase().includes(searchQuery.toLowerCase())
+    return matchesCategory && matchesSearch
+  })
+
+  // Check if thought is the latest
+  const isLatest = (thought) => thought.id === 1
 
   const colors = [
     { bg: 'from-purple-100 to-purple-50', border: 'border-purple-200/50', text: 'text-purple-900', textLight: 'text-purple-800/80', date: 'text-purple-700/70', hoverBg: 'hover:from-purple-200 hover:to-purple-100', shadow: 'hover:shadow-purple-200/50' },
@@ -71,22 +98,74 @@ export default function ThoughtsPage() {
           </div>
 
           {/* Header */}
-          <div className="mb-12 animate-fade-in">
+          <div className="mb-8 animate-fade-in">
             <h1 className={`text-4xl md:text-5xl font-bold mb-4 transition-colors ${
               isDark ? 'text-white' : 'text-slate-900'
             }`}>
-              Product Thoughts
+              Thoughts
             </h1>
             <p className={`text-lg transition-colors ${
               isDark ? 'text-slate-400' : 'text-slate-600'
             }`}>
-              Random musings on product, AI, and building things people actually want
+          Quick takes on what I am learning, what's working, and what's not. No fluff, just honest observations from building products.
             </p>
           </div>
 
+          {/* Search Bar */}
+          <div className="mb-6 animate-fade-in-delay-1">
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search thoughts..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className={`w-full px-5 py-3 pl-12 rounded-2xl text-sm transition-all focus:outline-none focus:ring-2 ${
+                  isDark
+                    ? 'bg-slate-800/50 border border-slate-700/50 text-white placeholder-slate-500 focus:ring-purple-500/50 focus:border-purple-500/50'
+                    : 'bg-white/50 border border-slate-200/50 text-slate-900 placeholder-slate-400 focus:ring-purple-300/50 focus:border-purple-300 shadow-sm'
+                }`}
+              />
+              <svg className={`absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 ${
+                isDark ? 'text-slate-500' : 'text-slate-400'
+              }`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="mb-8 animate-fade-in-delay-1">
+            <div className="flex flex-wrap gap-2">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wide transition-all hover:scale-105 ${
+                    selectedCategory === category
+                      ? isDark
+                        ? 'bg-purple-500/30 text-purple-200 border-2 border-purple-400/50 shadow-lg shadow-purple-500/20'
+                        : 'bg-purple-200 text-purple-900 border-2 border-purple-400/50 shadow-lg shadow-purple-200/50'
+                      : isDark
+                        ? 'bg-slate-800/30 text-slate-400 border border-slate-700/50 hover:bg-slate-800/50 hover:text-slate-300'
+                        : 'bg-white/40 text-slate-600 border border-slate-200/50 hover:bg-white/70 hover:text-slate-900'
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+            {filteredThoughts.length === 0 && (
+              <p className={`text-center mt-8 text-sm ${
+                isDark ? 'text-slate-500' : 'text-slate-400'
+              }`}>
+                No thoughts found. Try adjusting your filters.
+              </p>
+            )}
+          </div>
+
           {/* All Thoughts */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 animate-fade-in-delay-1">
-            {thoughts.map((thought, index) => {
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 animate-fade-in-delay-2">
+            {filteredThoughts.map((thought, index) => {
               const colorScheme = isDark ? darkColors[index % darkColors.length] : colors[index % colors.length]
               // Create a Lego-style layout with varying sizes
               const cardSizes = [
@@ -101,12 +180,27 @@ export default function ThoughtsPage() {
               return (
                 <div
                   key={thought.id}
-                  className={`group rounded-2xl p-6 border transition-all duration-300 hover:scale-[1.02] hover:shadow-xl cursor-default bg-gradient-to-br ${colorScheme.bg} ${colorScheme.border} ${colorScheme.hoverBg} ${colorScheme.shadow} ${size}`}
+                  className={`group rounded-2xl p-6 border transition-all duration-300 hover:scale-[1.02] hover:shadow-xl cursor-default bg-gradient-to-br ${colorScheme.bg} ${colorScheme.border} ${colorScheme.hoverBg} ${colorScheme.shadow} ${size} ${
+                    isLatest(thought) ? 'ring-2 ring-offset-2 ring-offset-transparent ' + (isDark ? 'ring-purple-500/50' : 'ring-purple-400/50') : ''
+                  }`}
                 >
+                  {/* Latest Tea Badge */}
+                  {isLatest(thought) && (
+                    <div className="mb-3">
+                      <span className={`inline-flex items-center gap-1.5 text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-wider ${
+                        isDark
+                          ? 'bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-300 border border-purple-400/30'
+                          : 'bg-gradient-to-r from-purple-200 to-pink-200 text-purple-900 border border-purple-400/50 shadow-sm'
+                      }`}>
+                        ☕ Latest Tea
+                      </span>
+                    </div>
+                  )}
+
                   {/* Date and Category */}
                   <div className="flex items-center justify-between mb-4">
                     <div className={`text-xs font-medium ${colorScheme.date}`}>
-                      {formatDate(thought.date)}
+                      {getRelativeTime(thought.date)}
                     </div>
                     {thought.category && (
                       <span className={`inline-flex items-center text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide border ${

@@ -12,9 +12,19 @@ export default function Thoughts({ isDark }) {
     'md:col-span-2', // Large horizontal
   ]
 
-  const formatDate = (dateString) => {
+  // Get relative time like "3 days ago"
+  const getRelativeTime = (dateString) => {
     const date = new Date(dateString)
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    const now = new Date()
+    const diffInMs = now - date
+    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24))
+
+    if (diffInDays === 0) return 'today'
+    if (diffInDays === 1) return 'yesterday'
+    if (diffInDays < 7) return `${diffInDays} days ago`
+    if (diffInDays < 30) return `${Math.floor(diffInDays / 7)} weeks ago`
+    if (diffInDays < 365) return `${Math.floor(diffInDays / 30)} months ago`
+    return `${Math.floor(diffInDays / 365)} years ago`
   }
 
   const colors = [
@@ -37,6 +47,16 @@ export default function Thoughts({ isDark }) {
 
   return (
     <div id="thoughts" className="max-w-5xl mx-auto animate-fade-in-delay-3">
+      {/* Introduction */}
+      <div className="mb-8 text-center max-w-2xl mx-auto">
+       
+        <p className={`text-base md:text-lg leading-relaxed transition-colors ${
+          isDark ? 'text-slate-400' : 'text-slate-600'
+        }`}>
+          Quick takes on what I am learning, what's working, and what's not. No fluff, just honest observations from building products.
+        </p>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {recentThoughts.map((thought, index) => {
           const colorScheme = isDark ? darkColors[index % darkColors.length] : colors[index % colors.length]
@@ -49,7 +69,7 @@ export default function Thoughts({ isDark }) {
               {/* Date and Category */}
               <div className="flex items-center justify-between mb-3">
                 <div className={`text-xs font-medium ${colorScheme.date}`}>
-                  {formatDate(thought.date)}
+                  {getRelativeTime(thought.date)}
                 </div>
                 {thought.category && (
                   <span className={`inline-flex items-center text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide border ${

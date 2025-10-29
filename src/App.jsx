@@ -7,6 +7,7 @@ import Divider from './components/Divider'
 import Approach from './components/Approach'
 import Testimonials from './components/Testimonials'
 import Timeline from './components/Timeline'
+import Portfolio from './components/Portfolio'
 import Thoughts from './components/Thoughts'
 import Contact from './components/Contact'
 import CompanyModal from './components/CompanyModal'
@@ -75,6 +76,12 @@ function App() {
 
             {/* Approach section */}
             <Approach isDark={isDark} />
+
+            {/* Divider */}
+            <Divider text="Portfolio" isDark={isDark} />
+
+            {/* Portfolio Section */}
+            <Portfolio isDark={isDark} />
 
             {/* Divider */}
             <Divider text="Thoughts" isDark={isDark} />
