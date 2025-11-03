@@ -124,32 +124,19 @@ export default function Hero({ isDark, companies, onCompanyClick }) {
             </svg>
           </a>
 
-          {/* Download Resume */}
+          {/* Download Resume - Mobile */}
           <button
             onClick={() => window.open('https://resume-site-spieadi.s3.eu-west-1.amazonaws.com/files/Portfolio/aditya-channe-resume.pdf', '_blank')}
-            className={`relative px-4 py-2 rounded-full flex items-center gap-2 text-sm font-medium transition-all hover:scale-105 overflow-hidden ${
+            className={`px-3 py-2 rounded-full flex items-center gap-2 text-sm font-medium transition-all hover:scale-105 border ${
               isDark
-                ? 'bg-slate-800/50 text-slate-300 hover:text-white'
-                : 'bg-white text-slate-700 hover:text-slate-900'
+                ? 'bg-slate-800/50 hover:bg-slate-700 text-slate-300 hover:text-white border-slate-700/50'
+                : 'bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 border-slate-200'
             }`}
-            style={{
-              background: isDark
-                ? 'linear-gradient(90deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1), rgba(236, 72, 153, 0.1), rgba(139, 92, 246, 0.1))'
-                : 'linear-gradient(90deg, rgba(139, 92, 246, 0.05), rgba(59, 130, 246, 0.05), rgba(236, 72, 153, 0.05), rgba(139, 92, 246, 0.05))',
-              backgroundSize: '200% 100%',
-              animation: 'gradient-shift 3s ease infinite',
-              border: isDark
-                ? '2px solid rgba(139, 92, 246, 0.3)'
-                : '2px solid rgba(139, 92, 246, 0.2)',
-              boxShadow: isDark
-                ? '0 0 20px rgba(139, 92, 246, 0.3)'
-                : '0 0 20px rgba(139, 92, 246, 0.2)'
-            }}
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            <span>Download Resume</span>
+            <span>Resume</span>
           </button>
         </div>
       </div>
