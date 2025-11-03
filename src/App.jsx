@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import ThemeToggle from './components/ThemeToggle'
+import DownloadResume from './components/DownloadResume'
 import Navigation from './components/Navigation'
 import Hero from './components/Hero'
 import Introduction from './components/Introduction'
@@ -58,11 +58,11 @@ function App() {
           }`}></div>
         </div>
 
-        {/* Theme Toggle Button */}
-        <ThemeToggle isDark={isDark} setIsDark={setIsDark} />
+        {/* Download Resume Button */}
+        <DownloadResume isDark={isDark} />
 
         {/* Navigation Menu */}
-        <Navigation isDark={isDark} />
+        <Navigation isDark={isDark} setIsDark={setIsDark} />
 
         {/* Content */}
         <div className="relative max-w-5xl mx-auto px-6 sm:px-8 py-20 sm:py-28">

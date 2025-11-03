@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function Navigation({ isDark }) {
+export default function Navigation({ isDark, setIsDark }) {
   const [isOpen, setIsOpen] = useState(false)
 
   const sections = [
@@ -68,6 +68,19 @@ export default function Navigation({ isDark }) {
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
         )
+      case 'sun':
+        return (
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+        )
+      case 'moon':
+        return (
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        )
       default:
         return null
     }
@@ -80,6 +93,22 @@ export default function Navigation({ isDark }) {
         <div className={`mb-3 space-y-2 animate-fade-in ${
           isDark ? '' : ''
         }`}>
+          {/* Theme Toggle Button */}
+          <button
+            onClick={() => setIsDark(!isDark)}
+            className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-medium transition-all hover:scale-105 w-full ${
+              isDark
+                ? 'bg-slate-800/95 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/50 backdrop-blur-sm'
+                : 'bg-white/95 hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-slate-200/50 shadow-lg backdrop-blur-sm'
+            }`}
+            style={{
+              animationDelay: '0ms'
+            }}
+          >
+            {isDark ? getIcon('sun') : getIcon('moon')}
+            <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
+          </button>
+
           {sections.map((section, index) => (
             <button
               key={section.id}
@@ -90,7 +119,7 @@ export default function Navigation({ isDark }) {
                   : 'bg-white/95 hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-slate-200/50 shadow-lg backdrop-blur-sm'
               }`}
               style={{
-                animationDelay: `${index * 50}ms`
+                animationDelay: `${(index + 1) * 50}ms`
               }}
             >
               {getIcon(section.icon)}
