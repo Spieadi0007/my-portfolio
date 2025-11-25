@@ -174,7 +174,7 @@ export default function Hero({ isDark, companies, onCompanyClick }) {
         }`}>
           <div className="aspect-square relative overflow-hidden">
             <img
-              src="https://lvvzbnvuicvbqqukcxpg.supabase.co/storage/v1/object/public/portfolio_public/profile_picture.png"
+              src="/profile-pic.png"
               alt="Aditya"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
             />

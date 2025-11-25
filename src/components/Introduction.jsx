@@ -26,7 +26,7 @@ export default function Introduction({ isDark }) {
               }`}>
                 I believe great products start with <span className={`transition-colors ${
                   isDark ? 'text-purple-400' : 'text-purple-600'
-                }`}>deep empathy</span> — understanding what frustrates people and what they’re trying to achieve.
+                }`}>deep empathy.</span> Understanding what frustrates people and what they are trying to achieve.
               </p>
             </div>
           </div>
@@ -47,17 +47,17 @@ export default function Introduction({ isDark }) {
             <p className={`text-lg leading-relaxed transition-colors ${
               isDark ? 'text-slate-300' : 'text-slate-700'
             }`}>
-              But listening is just the beginning. Then use <span className={`font-semibold transition-colors ${
+              Listening is just the beginning. Then I use <span className={`font-semibold transition-colors ${
                 isDark ? 'text-white' : 'text-slate-900'
               }`}>human first understanding</span> with <span className={`font-semibold transition-colors ${
                 isDark ? 'text-white' : 'text-slate-900'
-              }`}>AI first execution</span> to ship simple solutions users keep coming back to, tracked with clean instrumentation and accountable KPIs.
+              }`}>AI first execution</span> to create simple, meaningful products people love, tracked with clear analytics and accountable KPIs.
             </p>
 
             <p className={`text-lg leading-relaxed transition-colors ${
               isDark ? 'text-slate-400' : 'text-slate-600'
             }`}>
-             I started as an engineer and became a PM. I care how things work and why they matter. That mix lets me lead products end-to-end.            </p>
+             I started as an engineer and grew into product management. I care deeply about why things matter and how they work. A mix that helps me lead products end-to-end.          </p>
           </div>
 
           {/* Key stats/highlights */}

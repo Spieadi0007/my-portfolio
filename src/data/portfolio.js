@@ -202,110 +202,120 @@ export const achievements = [
 export const thoughts = [
   {
     id: 1,
+    title: "Clarity fixes more than code",
+    content: "Every time I have slowed down to map the flow with the team, the bugs dropped. It was not magic, just shared understanding so no one was guessing.",
+    date: "2025-11-03",
+    category: "culture"
+  },
+  {
+    id: 2,
     title: "Most problems are people problems",
-    content: "It’s rarely the process or the tool. It’s misalignment, fear, or silence. Fix the humans, and the roadmap fixes itself.",
+    content: "The so-called broken process often turned out to be two people avoiding a difficult conversation. Once we aligned expectations, the backlog suddenly felt lighter.",
     date: "2025-10-29",
     category: "culture"
   },
   {
-    id: 15,
+    id: 3,
     title: "The best feature is empathy",
-    content: "Everything else can be copied. Empathy is the only thing your competitors can’t clone.",
+    content: "The product updates users thanked me for were never the flashy ones. They were the ones where I had listened carefully and removed a small daily frustration.",
     date: "2025-10-27",
     category: "reflection"
   },
   {
-    id: 14,
-    title: "Growth doesn’t mean more, it means better",
-    content: "Scaling chaos doesn’t make it success. Growth that feels peaceful is the real win.",
+    id: 4,
+    title: "Growth does not mean more, it means better",
+    content: "I have had busy weeks that changed nothing. The weeks I am proud of feel calm, with fewer moving parts and everything working as it should.",
     date: "2025-10-05",
     category: "growth"
   },
   {
-    id: 13,
+    id: 5,
     title: "Progress sounds boring up close",
-    content: "It’s pull requests, documentation, and unexciting meetings that keep everything from breaking. Boring is underrated.",
+    content: "The most stable quarter I have experienced was built on clear rules, documentation, and repetitive tasks. It was not exciting, but it saved countless hours of stress.",
     date: "2025-09-21",
     category: "engineering"
   },
   {
-    id: 12,
-    title: "AI won’t fix indecision",
-    content: "You can have all the tools in the world, but they won’t help if you don’t know what you believe in.",
+    id: 6,
+    title: "Artificial intelligence will not fix indecision",
+    content: "I have tried using tools and models to make unclear goals work. They only created faster confusion. Things moved forward only when I made a clear decision.",
     date: "2025-09-09",
     category: "ai"
   },
   {
-    id: 11,
+    id: 7,
     title: "Perfection is just fear in disguise",
-    content: "We call it polishing, refining, iterating — but sometimes we’re just scared to ship.",
+    content: "The longest polishing cycles were really moments of hesitation. Once I finally shared the work, real feedback was kinder and far more useful than my own fears.",
     date: "2025-08-28",
     category: "mindset"
   },
   {
-    id: 10,
-    title: "The loudest idea isn’t always the best one",
-    content: "Some of the smartest insights come from quiet people who were too respectful to interrupt.",
+    id: 8,
+    title: "The loudest idea is not always the best one",
+    content: "Some of the best ideas came from the quietest person in the room. I have learned to pause, look around, and ask one more question before deciding.",
     date: "2025-08-15",
     category: "culture"
   },
   {
     id: 9,
     title: "Not every problem needs a feature",
-    content: "Sometimes the fix is a message, a clearer label, or just listening. Simplicity ages better than code.",
+    content: "More than once, a simple label change solved what we thought needed a sprint. Clear words saved time and made users happier.",
     date: "2025-08-03",
     category: "product"
   },
   {
-    id: 8,
+    id: 10,
     title: "Users never read release notes, they feel them",
-    content: "They notice the smoother scroll, the cleaner layout, the crash that’s finally gone. The real updates are emotional.",
+    content: "When we fixed the small scroll lag, no one mentioned it, but people stayed longer and support messages dropped. That was the real feedback.",
     date: "2025-07-23",
     category: "ux"
   },
   {
-    id: 7,
+    id: 11,
     title: "Speed without clarity is chaos with branding",
-    content: "Rushing looks productive until you realize you’ve been sprinting in the wrong direction.",
+    content: "I have rushed projects that looked productive but went nowhere. The most effective weeks started with a single clear document that reminded everyone what really mattered.",
     date: "2025-07-12",
     category: "product"
   },
   {
-    id: 6,
+    id: 12,
     title: "Good design is invisible",
-    content: "The best products don’t scream innovation. They quietly work, so people can get on with their day.",
+    content: "The best feedback I have ever received was silence. No questions, no tickets, just people using the product naturally without thinking about it.",
     date: "2025-06-30",
     category: "ux"
   },
   {
-    id: 5,
+    id: 13,
     title: "Urgency is not a personality trait",
-    content: "If everything is ‘ASAP,’ nothing really is. Calm is a competitive advantage.",
+    content: "When everything was labeled urgent, the quality dropped. When we learned to slow down, decisions became smarter and the work felt lighter.",
     date: "2025-06-18",
     category: "management"
   },
   {
-    id: 4,
+    id: 14,
     title: "Data tells you the what, humans tell you the why",
-    content: "A dashboard might show the cliff. Only a conversation tells you who pushed them there.",
+    content: "A drop in numbers once looked like user churn until a customer explained their process had changed. The solution was not a new feature but better guidance.",
     date: "2025-06-07",
     category: "growth"
   },
   {
-    id: 3,
+    id: 15,
     title: "The best strategy is sometimes a pause",
-    content: "Not every week needs a launch. Sometimes you win more by breathing, observing, and quietly fixing what’s already there.",
+    content: "One quiet week spent cleaning up old work improved our results more than a major release. Sometimes progress starts with stopping for a moment.",
     date: "2025-05-28",
     category: "strategy"
   },
   {
-    id: 2,
+    id: 16,
     title: "Complexity hides behind confidence",
-    content: "If someone explains a product and you still don’t get it, it’s not your fault. Simplicity takes more courage than jargon.",
+    content: "If I cannot explain the product in a few sentences, I take it as a sign to simplify. Clarity always reveals whether the idea is strong or not.",
     date: "2025-05-16",
     category: "product"
   }
 ];
+
+
+
 
 
 
@@ -432,4 +442,5 @@ export const timeline = [
     icon: 'graduation',
     duration: '4 years'
   },
+  
 ]
