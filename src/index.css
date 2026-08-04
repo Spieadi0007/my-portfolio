@@ -1,5 +1,148 @@
 @import "tailwindcss";
 
+/* ============================================================
+   INK & AMBER — design tokens
+   Single source of truth for colour. Flip `data-theme` on <html>
+   and every surface, text and border follows. Never hardcode a
+   palette colour in a component; use the semantic utilities
+   generated below (bg-canvas, text-fg, border-line, text-accent…).
+   ============================================================ */
+
+:root {
+  /* Surfaces */
+  --canvas: #faf9f7;
+  --surface: #ffffff;
+  --surface-2: #f4f2ef;
+  --surface-3: #ebe8e3;
+
+  /* Text */
+  --fg: #1c1917;
+  --fg-muted: #57534e;
+  --fg-subtle: #8a827b;
+
+  /* Lines */
+  --line: #e5e1db;
+  --line-strong: #d3cec6;
+
+  /* Accent — amber.
+     `--accent` is the contrast-safe variant, used for text: raw #f59e0b
+     on a light canvas is ~2:1 and fails WCAG AA outright.
+     `--accent-vivid` is the brand fill for icons, rules, dots and chips,
+     where the colour is decorative or carries ink-coloured text. */
+  --accent: #b45309;
+  --accent-vivid: #f59e0b;
+  --accent-strong: #92400e;
+  --accent-soft: color-mix(in srgb, var(--accent-vivid) 12%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent-vivid) 38%, transparent);
+  --on-accent: #1c1917;
+
+  /* Status. Deliberately not amber — accent restraint applies to
+     decoration, never to whether a form submission succeeded. */
+  --success: #15803d;
+  --success-soft: color-mix(in srgb, #16a34a 10%, transparent);
+  --success-line: color-mix(in srgb, #16a34a 30%, transparent);
+  --danger: #b91c1c;
+  --danger-soft: color-mix(in srgb, #dc2626 10%, transparent);
+  --danger-line: color-mix(in srgb, #dc2626 30%, transparent);
+
+  /* Inverse — the high-contrast primary CTA */
+  --inverse: #1c1917;
+  --inverse-fg: #faf9f7;
+
+  /* Ambient glow behind the page */
+  --glow: color-mix(in srgb, var(--accent-vivid) 11%, transparent);
+}
+
+[data-theme="dark"] {
+  --canvas: #0c0a09;
+  --surface: #1a1715;
+  --surface-2: #241f1c;
+  --surface-3: #2f2925;
+
+  --fg: #faf9f7;
+  --fg-muted: #a8a29e;
+  --fg-subtle: #7d746d;
+
+  --line: #2a2522;
+  --line-strong: #453e39;
+
+  --accent: #fbbf24;
+  --accent-vivid: #fbbf24;
+  --accent-strong: #fcd34d;
+  --accent-soft: color-mix(in srgb, var(--accent-vivid) 14%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent-vivid) 32%, transparent);
+  --on-accent: #1c1917;
+
+  --success: #4ade80;
+  --success-soft: color-mix(in srgb, #4ade80 12%, transparent);
+  --success-line: color-mix(in srgb, #4ade80 28%, transparent);
+  --danger: #f87171;
+  --danger-soft: color-mix(in srgb, #f87171 12%, transparent);
+  --danger-line: color-mix(in srgb, #f87171 28%, transparent);
+
+  --inverse: #faf9f7;
+  --inverse-fg: #1c1917;
+
+  --glow: color-mix(in srgb, var(--accent-vivid) 9%, transparent);
+}
+
+/* Map tokens to Tailwind utilities. `inline` emits var() references
+   rather than resolving at build time, so the theme swap is live. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-vivid: var(--accent-vivid);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-on-accent: var(--on-accent);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-line: var(--success-line);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+
+  --color-inverse: var(--inverse);
+  --color-inverse-fg: var(--inverse-fg);
+
+  --color-glow: var(--glow);
+}
+
+html {
+  background-color: var(--canvas);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Metrics and dates read better with even-width digits */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
 @layer utilities {
   .animation-delay-2000 {
     animation-delay: 2s;
@@ -10,9 +153,29 @@
 }
 
 @layer components {
+  /* Ambient blobs. Defined here rather than tailwind.config.js —
+     v4 does not read that file without an @config directive. */
+  @keyframes blob {
+    0%,
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+  }
+
+  .animate-blob {
+    animation: blob 18s ease-in-out infinite;
+  }
+
   /* Floating particles animation */
   @keyframes float {
-    0%, 100% {
+    0%,
+    100% {
       transform: translate(0, 0) scale(1);
       opacity: 0.3;
     }
@@ -102,5 +265,14 @@
     100% {
       background-position: 0% 50%;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob,
+  .animate-float,
+  .animate-float-delayed,
+  .animate-float-slow {
+    animation: none;
   }
 }

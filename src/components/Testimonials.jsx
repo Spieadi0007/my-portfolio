@@ -108,7 +108,7 @@ const testimonials = [
 ]
 
 
-export default function Testimonials({ isDark }) {
+export default function Testimonials() {
   const [showAll, setShowAll] = useState(false)
   const [expandedTestimonials, setExpandedTestimonials] = useState([])
 
@@ -140,17 +140,11 @@ export default function Testimonials({ isDark }) {
           const size = cardSizes[index % cardSizes.length]
           return (<div
             key={`${testimonial.name}-${index}`}
-            className={`group rounded-3xl p-5 border transition-all duration-300 ${size} ${
-              isDark
-                ? 'bg-gradient-to-br from-slate-800/50 to-slate-800/30 border-slate-700/50 hover:border-slate-600/70 hover:shadow-xl hover:shadow-purple-900/20'
-                : 'bg-gradient-to-br from-white to-slate-50 border-slate-200 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-300/40'
-            }`}
+            className={`group rounded-3xl p-5 border transition-all duration-300 ${size} bg-surface border-line hover:border-accent-line hover:shadow-xl hover:shadow-black/5`}
           >
             {/* Quote Icon */}
             <div className="mb-3">
-              <svg className={`w-6 h-6 transition-colors ${
-                isDark ? 'text-purple-500/30' : 'text-purple-400/40'
-              }`} fill="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 transition-colors text-accent-vivid/30" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
               </svg>
             </div>
@@ -160,18 +154,14 @@ export default function Testimonials({ isDark }) {
               <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
                 expandedTestimonials.includes(index) || testimonial.text.length <= 100 ? 'max-h-[2000px]' : 'max-h-20'
               }`}>
-                <p className={`text-sm leading-relaxed whitespace-pre-line transition-colors ${
-                  isDark ? 'text-slate-300' : 'text-slate-700'
-                }`}>
+                <p className="text-sm leading-relaxed whitespace-pre-line transition-colors text-fg-muted">
                   "{testimonial.text}"
                 </p>
               </div>
               {testimonial.text.length > 100 && (
                 <button
                   onClick={() => toggleTestimonial(index)}
-                  className={`mt-2 inline-flex items-center gap-1 text-xs font-medium transition-all hover:underline ${
-                    isDark ? 'text-purple-400 hover:text-purple-300' : 'text-purple-600 hover:text-purple-700'
-                  }`}
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium transition-all hover:underline text-accent hover:text-accent-strong"
                 >
                   {expandedTestimonials.includes(index) ? 'See less' : 'See more'}
                   <svg className={`w-3 h-3 transition-transform duration-300 ${expandedTestimonials.includes(index) ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -183,7 +173,7 @@ export default function Testimonials({ isDark }) {
 
             {/* Profile Section */}
             <div className="flex items-center gap-3 pt-3 border-t" style={{
-              borderColor: isDark ? 'rgba(71, 85, 105, 0.3)' : 'rgba(226, 232, 240, 0.5)'
+              borderColor: 'var(--line)'
             }}>
               {/* Profile Image */}
               <img
@@ -191,20 +181,16 @@ export default function Testimonials({ isDark }) {
                 alt={testimonial.name}
                 className="w-10 h-10 rounded-full object-cover border-2 transition-transform group-hover:scale-105"
                 style={{
-                  borderColor: isDark ? 'rgba(100, 116, 139, 0.3)' : 'rgba(203, 213, 225, 0.5)'
+                  borderColor: 'var(--line)'
                 }}
               />
 
               {/* Name & Role */}
               <div className="flex-1 min-w-0">
-                <div className={`font-semibold text-sm transition-colors ${
-                  isDark ? 'text-white' : 'text-slate-900'
-                }`}>
+                <div className="font-semibold text-sm transition-colors text-fg">
                   {testimonial.name}
                 </div>
-                <div className={`text-xs transition-colors ${
-                  isDark ? 'text-slate-500' : 'text-slate-600'
-                }`}>
+                <div className="text-xs transition-colors text-fg-muted">
                   {testimonial.role}
                 </div>
               </div>
@@ -215,11 +201,7 @@ export default function Testimonials({ isDark }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:scale-110 ${
-                  isDark
-                    ? 'bg-blue-500/20 hover:bg-blue-500/30 text-blue-400'
-                    : 'bg-blue-100 hover:bg-blue-200 text-blue-600'
-                }`}
+                className="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:scale-110 bg-accent-soft hover:bg-accent-soft text-accent"
               >
                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
@@ -238,11 +220,7 @@ export default function Testimonials({ isDark }) {
           <div className="text-center md:text-left">
             <button
               onClick={() => setShowAll(!showAll)}
-              className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all hover:scale-105 ${
-                isDark
-                  ? 'bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 hover:text-purple-200 border border-purple-500/30'
-                  : 'bg-purple-50 hover:bg-purple-100 text-purple-700 hover:text-purple-900 border border-purple-200'
-              }`}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all hover:scale-105 bg-accent-soft hover:bg-accent-soft text-accent hover:text-accent-strong border border-accent-line"
             >
               {showAll ? 'Show Less' : `View More (${testimonials.length - 5} more)`}
               <svg
@@ -264,11 +242,7 @@ export default function Testimonials({ isDark }) {
             href="https://www.linkedin.com/in/adi-channe/"
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all hover:scale-105 ${
-              isDark
-                ? 'bg-slate-800/50 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/50'
-                : 'bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-200'
-            }`}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all hover:scale-105 bg-surface-2 hover:bg-surface-3 text-fg-muted hover:text-fg border border-line"
           >
             View all on LinkedIn
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

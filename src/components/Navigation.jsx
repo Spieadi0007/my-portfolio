@@ -96,11 +96,7 @@ export default function Navigation({ isDark, setIsDark }) {
           {/* Theme Toggle Button */}
           <button
             onClick={() => setIsDark(!isDark)}
-            className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-medium transition-all hover:scale-105 w-full ${
-              isDark
-                ? 'bg-slate-800/95 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/50 backdrop-blur-sm'
-                : 'bg-white/95 hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-slate-200/50 shadow-lg backdrop-blur-sm'
-            }`}
+            className="flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-medium transition-all hover:scale-105 w-full bg-surface/95 hover:bg-surface-2 text-fg-muted hover:text-fg border border-line shadow-lg backdrop-blur-sm"
             style={{
               animationDelay: '0ms'
             }}
@@ -113,11 +109,7 @@ export default function Navigation({ isDark, setIsDark }) {
             <button
               key={section.id}
               onClick={() => scrollToSection(section.id)}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-medium transition-all hover:scale-105 w-full ${
-                isDark
-                  ? 'bg-slate-800/95 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/50 backdrop-blur-sm'
-                  : 'bg-white/95 hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-slate-200/50 shadow-lg backdrop-blur-sm'
-              }`}
+              className="flex items-center gap-3 px-4 py-2.5 rounded-full text-sm font-medium transition-all hover:scale-105 w-full bg-surface/95 hover:bg-surface-2 text-fg-muted hover:text-fg border border-line shadow-lg backdrop-blur-sm"
               style={{
                 animationDelay: `${(index + 1) * 50}ms`
               }}
@@ -132,11 +124,7 @@ export default function Navigation({ isDark, setIsDark }) {
       {/* Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`group relative p-4 rounded-full transition-all duration-300 ${
-          isDark
-            ? 'bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/50'
-            : 'bg-white/50 hover:bg-white/80 border border-slate-200/50 shadow-lg'
-        } backdrop-blur-sm hover:scale-110`}
+        className="group relative p-4 rounded-full transition-all duration-300 bg-surface/70 hover:bg-surface border border-line backdrop-blur-sm hover:scale-110"
         aria-label="Navigation menu"
       >
         <div className="relative w-6 h-6">
@@ -146,7 +134,7 @@ export default function Navigation({ isDark, setIsDark }) {
               isOpen
                 ? 'opacity-0 rotate-180 scale-50'
                 : 'opacity-100 rotate-0 scale-100'
-            } ${isDark ? 'text-purple-400' : 'text-purple-600'}`}
+            } text-accent`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -162,7 +150,7 @@ export default function Navigation({ isDark, setIsDark }) {
               isOpen
                 ? 'opacity-100 rotate-0 scale-100'
                 : 'opacity-0 -rotate-180 scale-50'
-            } ${isDark ? 'text-purple-400' : 'text-purple-600'}`}
+            } text-accent`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"

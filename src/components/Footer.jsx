@@ -1,20 +1,14 @@
-export default function Footer({ isDark }) {
+export default function Footer() {
   return (
-    <footer className={`relative border-t transition-colors ${
-      isDark ? 'border-slate-800' : 'border-slate-200'
-    }`}>
+    <footer className="relative border-t transition-colors border-line">
       <div className="max-w-5xl mx-auto px-6 sm:px-8 py-12">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           {/* Left: Name & Tagline */}
           <div className="text-center md:text-left">
-            <div className={`text-lg font-semibold transition-colors ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
+            <div className="text-lg font-semibold transition-colors text-fg">
               Aditya
             </div>
-            <div className={`text-sm transition-colors ${
-              isDark ? 'text-slate-500' : 'text-slate-600'
-            }`}>
+            <div className="text-sm transition-colors text-fg-muted">
               Building products that matter
             </div>
           </div>
@@ -26,11 +20,7 @@ export default function Footer({ isDark }) {
               href="https://www.linkedin.com/in/adi-channe/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 ${
-                isDark
-                  ? 'bg-slate-800/50 hover:bg-slate-800 text-slate-400 hover:text-blue-400'
-                  : 'bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-600'
-              }`}
+              className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 bg-surface-2 hover:bg-accent-soft text-fg-muted hover:text-accent"
               aria-label="LinkedIn"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -42,11 +32,7 @@ export default function Footer({ isDark }) {
             {/* Email */}
             <a
               href="mailto:adichanne.product@gmail.com"
-              className={`w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 ${
-                isDark
-                  ? 'bg-slate-800/50 hover:bg-slate-800 text-slate-400 hover:text-pink-400'
-                  : 'bg-slate-100 hover:bg-pink-100 text-slate-600 hover:text-pink-600'
-              }`}
+              className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 bg-surface-2 hover:bg-accent-soft text-fg-muted hover:text-accent"
               aria-label="Email"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -58,9 +44,7 @@ export default function Footer({ isDark }) {
           </div>
 
           {/* Right: Copyright */}
-          <div className={`text-sm transition-colors ${
-            isDark ? 'text-slate-500' : 'text-slate-600'
-          }`}>
+          <div className="text-sm transition-colors text-fg-muted">
             © {new Date().getFullYear()} All rights reserved
           </div>
         </div>

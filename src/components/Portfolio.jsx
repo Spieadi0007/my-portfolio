@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { achievements } from '../data/portfolio'
 
-export default function Portfolio({ isDark, onAchievementClick }) {
+export default function Portfolio({ onAchievementClick }) {
   const [showAll, setShowAll] = useState(false)
 
   // Show first 4 items on desktop (first row), first 2 on mobile
@@ -13,9 +13,7 @@ export default function Portfolio({ isDark, onAchievementClick }) {
         {/* Introduction */}
         <div className="mb-8 text-center max-w-2xl mx-auto">
 
-          <p className={`text-base md:text-lg leading-relaxed transition-colors ${
-            isDark ? 'text-slate-400' : 'text-slate-600'
-          }`}>
+          <p className="text-base md:text-lg leading-relaxed transition-colors text-fg-muted">
             Work I am proud of, projects that made an impact, and things I have built along the way.
           </p>
         </div>
@@ -26,11 +24,7 @@ export default function Portfolio({ isDark, onAchievementClick }) {
             <button
               key={achievement.id}
               onClick={() => onAchievementClick(achievement)}
-              className={`group rounded-2xl p-4 border transition-all duration-300 hover:scale-[1.05] hover:shadow-lg text-left ${
-                isDark
-                  ? 'bg-slate-800/50 border-slate-700/50 hover:border-purple-500/50'
-                  : 'bg-white border-slate-200 hover:border-purple-300/50'
-              }`}
+              className="group rounded-2xl p-4 border transition-all duration-300 hover:scale-[1.05] hover:shadow-lg text-left bg-surface border-line hover:border-accent-line"
             >
               {/* Small Image */}
               <div className="relative overflow-hidden rounded-xl mb-3 aspect-square">
@@ -42,16 +36,12 @@ export default function Portfolio({ isDark, onAchievementClick }) {
               </div>
 
               {/* Title */}
-              <h3 className={`text-sm font-semibold mb-1 line-clamp-2 transition-colors ${
-                isDark ? 'text-white group-hover:text-purple-400' : 'text-slate-900 group-hover:text-purple-600'
-              }`}>
+              <h3 className="text-sm font-semibold mb-1 line-clamp-2 transition-colors text-fg group-hover:text-accent">
                 {achievement.title}
               </h3>
 
               {/* Short description */}
-              <p className={`text-xs line-clamp-2 transition-colors ${
-                isDark ? 'text-slate-400' : 'text-slate-600'
-              }`}>
+              <p className="text-xs line-clamp-2 transition-colors text-fg-muted">
                 {achievement.description}
               </p>
             </button>
@@ -63,11 +53,7 @@ export default function Portfolio({ isDark, onAchievementClick }) {
           <div className="flex justify-center mt-8">
             <button
               onClick={() => setShowAll(!showAll)}
-              className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all hover:scale-105 ${
-                isDark
-                  ? 'bg-slate-800/50 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/50'
-                  : 'bg-white/50 hover:bg-white text-slate-700 hover:text-slate-900 border border-slate-200/50 shadow-sm'
-              }`}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all hover:scale-105 bg-surface hover:bg-surface-2 text-fg-muted hover:text-fg border border-line"
             >
               {showAll ? (
                 <>

@@ -1,4 +1,4 @@
-export default function DownloadResume({ isDark }) {
+export default function DownloadResume() {
   const handleDownload = () => {
     // Open resume in new tab
     window.open('https://resume-site-spieadi.s3.eu-west-1.amazonaws.com/files/Portfolio/aditya-channe-resume.pdf', '_blank')
@@ -8,19 +8,13 @@ export default function DownloadResume({ isDark }) {
     <div className="fixed top-4 right-4 md:top-6 md:right-6 z-50">
       <button
         onClick={handleDownload}
-        className={`group relative p-2.5 md:p-4 rounded-full transition-all duration-300 ${
-          isDark
-            ? 'bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/50'
-            : 'bg-white/50 hover:bg-white/80 border border-slate-200/50 shadow-lg'
-        } backdrop-blur-sm hover:scale-110`}
+        className="group relative p-2.5 md:p-4 rounded-full transition-all duration-300 bg-surface/70 hover:bg-surface border border-line backdrop-blur-sm hover:scale-110"
         aria-label="Download resume"
       >
         <div className="relative w-5 h-5 md:w-6 md:h-6">
           {/* Download icon */}
           <svg
-            className={`w-5 h-5 md:w-6 md:h-6 transition-colors duration-300 ${
-              isDark ? 'text-purple-400' : 'text-purple-600'
-            }`}
+            className="w-5 h-5 md:w-6 md:h-6 transition-colors duration-300 text-accent"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
