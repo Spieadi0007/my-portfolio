@@ -444,3 +444,8 @@ export const timeline = [
   },
   
 ]
+
+// Served from /public, so it ships with the site rather than depending on an
+// external bucket staying alive. Update the file, not the URL.
+export const resumeUrl = '/aditya-channe-resume.pdf'
+export const resumeFilename = 'Aditya-Channe-Product-Manager.pdf'

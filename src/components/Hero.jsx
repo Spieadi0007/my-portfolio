@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { resumeUrl, resumeFilename } from '../data/portfolio'
 
 export default function Hero({ companies, onCompanyClick }) {
   return (
@@ -96,15 +97,16 @@ export default function Hero({ companies, onCompanyClick }) {
           </a>
 
           {/* Download Resume - Mobile */}
-          <button
-            onClick={() => window.open('https://resume-site-spieadi.s3.eu-west-1.amazonaws.com/files/Portfolio/aditya-channe-resume.pdf', '_blank')}
+          <a
+            href={resumeUrl}
+            download={resumeFilename}
             className="px-3 py-2 rounded-full flex items-center gap-2 text-sm font-medium transition-all hover:scale-105 border bg-surface hover:bg-surface-2 text-fg-muted hover:text-fg border-line"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
             <span>Resume</span>
-          </button>
+          </a>
         </div>
       </div>
 
@@ -218,8 +220,9 @@ export default function Hero({ companies, onCompanyClick }) {
           </a>
 
           {/* Download Resume */}
-          <button
-            onClick={() => window.open('https://resume-site-spieadi.s3.eu-west-1.amazonaws.com/files/Portfolio/aditya-channe-resume.pdf', '_blank')}
+          <a
+            href={resumeUrl}
+            download={resumeFilename}
             className="relative px-4 py-2 rounded-full flex items-center gap-2 text-sm font-medium transition-all hover:scale-105 overflow-hidden bg-surface text-fg-muted hover:text-fg"
             style={{
               background: 'linear-gradient(90deg, var(--accent-soft), transparent, var(--accent-soft))',
@@ -233,7 +236,7 @@ export default function Hero({ companies, onCompanyClick }) {
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
             <span>Download Resume</span>
-          </button>
+          </a>
         </div>
       </div>
     </div>
